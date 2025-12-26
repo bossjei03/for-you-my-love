@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome - A Gift Made For You</title>
+    <link rel="stylesheet" href="css/main.css">
+  
+  <script type="module" async src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Flovecanvas6861back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.12"></script>
+  <script type="module" defer src="https://static.rocket.new/rocket-shot.js?v=0.0.2"></script>
+  </head>
+<body class="min-h-screen flex items-center justify-center">
+    
+    <!-- Welcome Screen -->
+    <div class="container-narrow text-center animate-fade-in">
+        <div class="max-w-lg mx-auto">
+            <!-- Heart Icon -->
+            <div class="mb-8 animate-float">
+                <svg class="w-24 h-24 mx-auto text-primary drop-shadow-lg" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M20 35C20 35 5 27 5 15C5 10 8 7 12 7C15 7 18 9 20 12C22 9 25 7 28 7C32 7 35 10 35 15C35 27 20 35 20 35Z" fill="currentColor"/>
+                    <path d="M20 12C18 9 15 7 12 7C8 7 5 10 5 15C5 20 10 25 15 28" stroke="#E8A87C" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </div>
+
+            <!-- Welcome Message -->
+            <h1 class="text-4xl md:text-5xl font-headline font-bold text-primary mb-6 animate-slide-up">
+                Welcome
+            </h1>
+            
+            <p class="text-xl md:text-2xl text-text-secondary mb-12 leading-relaxed animate-slide-up" style="animation-delay: 200ms;">
+                Before we begin, tell me your name
+            </p>
+
+            <!-- Name Input Form -->
+            <form id="welcomeForm" class="space-y-6 animate-slide-up" style="animation-delay: 400ms;">
+                <div class="relative">
+                    <input 
+                        type="text" 
+                        id="userName" 
+                        name="userName"
+                        placeholder="Enter your name"
+                        required
+                        class="w-full px-6 py-4 text-lg border-2 border-primary/30 rounded-full focus:border-primary focus:outline-none focus:ring-4 focus:ring-primary/20 transition-all duration-300 text-center font-medium text-primary placeholder-text-tertiary bg-white shadow-md"
+                        autocomplete="off"
+                    />
+                </div>
+
+                <button 
+                    type="submit"
+                    class="btn btn-primary text-lg px-12 py-4 w-full rounded-full shadow-xl hover:shadow-2xl transform hover:scale-105 transition-all duration-300"
+                >
+                    <span class="flex items-center justify-center gap-3">
+                        Continue
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                        </svg>
+                    </span>
+                </button>
+            </form>
+
+            <!-- Decorative Elements -->
+            <div class="mt-16 flex justify-center gap-3 animate-fade-in" style="animation-delay: 600ms;">
+                <div class="w-2 h-2 rounded-full bg-primary/30 animate-pulse"></div>
+                <div class="w-2 h-2 rounded-full bg-secondary/30 animate-pulse" style="animation-delay: 200ms;"></div>
+                <div class="w-2 h-2 rounded-full bg-accent/30 animate-pulse" style="animation-delay: 400ms;"></div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 0.4;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+
+        .animate-pulse {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+    </style>
+
+    <script>
+        document.getElementById('welcomeForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const userName = document.getElementById('userName').value.trim();
+            
+            if (userName) {
+                // Store name in session storage
+                sessionStorage.setItem('userName', userName);
+                
+                // Add fade-out animation
+                document.body.style.transition = 'opacity 0.5s ease-out';
+                document.body.style.opacity = '0';
+                
+                // Navigate to passcode screen after animation
+                setTimeout(() => {
+                    window.location.href = 'pages/passcode_screen.html';
+                }, 500);
+            }
+        });
+
+        // Focus on input field on page load
+        window.addEventListener('load', () => {
+            document.getElementById('userName').focus();
+        });
+    </script>
+<script id="dhws-dataInjector" src="/public/dhws-data-injector.js"></script>
+</body>
+</html>
